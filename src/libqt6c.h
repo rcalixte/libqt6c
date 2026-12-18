@@ -4,6 +4,7 @@
 
 #include "qtlibc.h"
 #include "libqttypedefs.h"
+#include "dispatch/libdispatch.h"
 #include "threading/libqt6cthreading.h"
 #include "libq20type_traits.h"
 #include "libqabstractanimation.h"

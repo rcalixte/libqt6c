@@ -2,12 +2,12 @@
 #ifndef LIBQT6CTHREADING_H
 #define LIBQT6CTHREADING_H
 
-#include <stdlib.h>
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+/// @deprecated
+///
 /// Direct execution in caller's thread (not thread-safe)
 ///
 /// This executes the callback immediately in the current
@@ -20,6 +20,8 @@ extern "C" {
 ///
 void q_threading_exec_now(void* context, void (*callback)(void*));
 
+/// @deprecated Use `q_mainthread_exec` instead
+///
 /// Auto execution in main thread (thread-safe)
 ///
 /// If the signal is in the same thread as the receiver,
@@ -35,6 +37,8 @@ void q_threading_exec_now(void* context, void (*callback)(void*));
 ///
 void q_threading_exec(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Unique auto execution in main thread (thread-safe)
 ///
 /// This runs the callback only if it does not duplicate
@@ -47,6 +51,8 @@ void q_threading_exec(void* context, void (*callback)(void*));
 ///
 void q_threading_exec_unique(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Single-shot execution in main thread (thread-safe)
 ///
 /// This runs the callback only once.
@@ -58,6 +64,8 @@ void q_threading_exec_unique(void* context, void (*callback)(void*));
 ///
 void q_threading_exec_once(void* context, void (*callback)(void*));
 
+/// @deprecated Use `q_mainthread_async` instead
+///
 /// Non-blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback in the main Qt thread.
@@ -71,6 +79,8 @@ void q_threading_exec_once(void* context, void (*callback)(void*));
 ///
 void q_threading_async(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Unique non-blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback only if it does not duplicate
@@ -83,6 +93,8 @@ void q_threading_async(void* context, void (*callback)(void*));
 ///
 void q_threading_async_unique(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Single-shot non-blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback only once.
@@ -94,6 +106,8 @@ void q_threading_async_unique(void* context, void (*callback)(void*));
 ///
 void q_threading_async_once(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Unique single-shot non-blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback only once if it does not duplicate
@@ -106,6 +120,8 @@ void q_threading_async_once(void* context, void (*callback)(void*));
 ///
 void q_threading_async_unique_once(void* context, void (*callback)(void*));
 
+/// @deprecated Use `q_mainthread_sync` instead
+///
 /// Blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback in the main Qt thread.
@@ -134,6 +150,8 @@ void q_threading_async_unique_once(void* context, void (*callback)(void*));
 ///
 void q_threading_sync(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Unique blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback only if it does not duplicate
@@ -147,6 +165,8 @@ void q_threading_sync(void* context, void (*callback)(void*));
 ///
 void q_threading_sync_unique(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Single-shot blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback only once. All of the cautions from
@@ -159,6 +179,8 @@ void q_threading_sync_unique(void* context, void (*callback)(void*));
 ///
 void q_threading_sync_once(void* context, void (*callback)(void*));
 
+/// @deprecated
+///
 /// Unique single-shot blocking execution in main thread (thread-safe)
 ///
 /// This runs the callback only once if it does not duplicate
