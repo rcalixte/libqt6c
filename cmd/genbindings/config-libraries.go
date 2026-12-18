@@ -1129,6 +1129,7 @@ func ProcessLibraries(clangBin, outDir, extraLibsDir string) {
 		"#pragma once\n\n" +
 		`#include "qtlibc.h"` + "\n" +
 		`#include "libqttypedefs.h"` + "\n" +
+		`#include "dispatch/libdispatch.h"` + "\n" +
 		`#include "threading/libqt6cthreading.h"` + "\n")
 	for i := range headerList {
 		builder.WriteString("#include \"" + headerList[i] + "\"\n")
@@ -1139,6 +1140,21 @@ func ProcessLibraries(clangBin, outDir, extraLibsDir string) {
 	}
 
 	err = os.WriteFile(filepath.Join(outDir, "include", "libqt6c.h"), []byte(builder.String()), 0644)
+	if err != nil {
+		panic(err)
+	}
+
+	dispatchQtLibHeader := filepath.Join(outDir, "src", "dispatch", "libdispatch.h")
+	dispatchIncludeQtLibHeader := filepath.Join(outDir, "include", "dispatch", "libdispatch.h")
+	dispatchQtHeaderFile, err := os.ReadFile(dispatchQtLibHeader)
+	if err != nil {
+		panic(err)
+	}
+	err = os.MkdirAll(filepath.Dir(dispatchIncludeQtLibHeader), 0755)
+	if err != nil {
+		panic(err)
+	}
+	err = os.WriteFile(dispatchIncludeQtLibHeader, dispatchQtHeaderFile, 0644)
 	if err != nil {
 		panic(err)
 	}
