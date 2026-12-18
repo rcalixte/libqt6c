@@ -1,4 +1,8 @@
 
+### 6.8.2 rev96 (18 December 2026)
+
+* Add revamped threading implementation (#180)
+
 ### 6.8.2 rev95 (19 November 2026)
 
 * Update reserved words (#179)
