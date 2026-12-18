@@ -181,7 +181,7 @@ zig build -Dextra-paths="C:/Qt/6/llvm-mingw_64"
 or
 
 ```bash
-zig build -Dextra-paths={"/opt/qt6","/opt/lib/qt6"}
+zig build -Dextra-paths="/opt/qt6" -Dextra-paths="/opt/lib/qt6"
 ```
 
 To see the full list of build options available:
@@ -268,7 +268,7 @@ To activate a shell in the Flatpak environment, run a command similar to:
 flatpak run --device=dri --filesystem=home --share=ipc --share=network --socket=session-bus --socket=fallback-x11 --socket=wayland --talk-name=org.kde.StatusNotifierWatcher org.kde.Sdk
 ```
 
-> [!INFO]
+> [!NOTE]
 > The previous installation command installs the KDE Software Development Kit which provides many of the KDE Frameworks available in the bindings as well as many Qt libraries. Notable exceptions are KTextAddons, Qt PDF, and Qt WebEngine. The Zig SDK Extension provides the Zig toolchain, available by default at `/usr/lib/sdk/ziglang/zig` in the Flatpak environment.
 
 ---
@@ -546,9 +546,9 @@ Qt class inherited types are projected via void pointers and type casting in C. 
 
 - When a Qt subclass adds a method overload (e.g. `QMenu::sizeHint(QMenu*)` vs `QWidget::sizeHint(QWidget*)`), the base class version is shadowed and can only be called via `q_widget_size_hint(void*)` while the subclass implementation can be called directly, e.g. `q_menu_size_hint(void*)`. Inherited methods are shadowed for convenience as well, e.g. `q_menu_show(void*)` is equivalent to `q_widget_show(void*)`. While the library aims to simplify usage, consideration should still be given to the Qt documentation for the proper usage of the parameter types and Qt vtable references.
 
-Qt expects fixed OS threads to be used for each QObject. When you first call `q_application_new`, that will be considered the [Qt main thread](https://doc.qt.io/qt-6.8/thread-basics.html#gui-thread-and-worker-thread).
+Qt expects fixed OS threads to be used for each QObject. When you first call `q_application_new` (or similar constructors that create a Qt application instance), that will be considered the [Qt main thread](https://doc.qt.io/qt-6.8/thread-basics.html#gui-thread-and-worker-thread).
 
-- When accessing Qt objects from inside another thread, it's safest to use `q_threading_async` to access the Qt objects from Qt's main thread. The [Threading library](https://github.com/rcalixte/libqt6c/tree/master/src/threading/libqt6cthreading.h) documents additional available strategies within the header code.
+- When accessing Qt objects from inside another thread, it's safest to use `q_mainthread_async` to access the Qt objects from Qt's main thread. The [Dispatch library](https://github.com/rcalixte/libqt6c/tree/master/include/dispatch/libdispatch.h) documents additional available strategies within the header code.
 
 Qt C++ enums are projected as PascalCase C typedef enums, replacing namespace indicators from C++ (`::`) with underscores and where the C enum values are represented by the uppercase equivalent of the Qt C++ class name, enum name, and enum value, with casing exceptions for the values for `Qt::Key` and `QsciLexerRuby::PercentString*`. For example, `Qt::AlignmentFlag` is projected as a C enum typedef of `Qt__AlignmentFlag` with values prefixed by `QT_ALIGNMENTFLAG`. Enum values are typed in their definitions as `int8_t`, `int32_t`, `uint8_t`, `uint16_t`, `uint32_t`, or `uint64_t` by the C API when expected as a parameter or returned as a type. Qt C++ [QFlags](https://doc.qt.io/qt-6/qflags.html) are projected as `int32_t`, `uint8_t`, `uint16_t`, or `uint32_t` when expected as a parameter or returned as a type by the C API.
 
